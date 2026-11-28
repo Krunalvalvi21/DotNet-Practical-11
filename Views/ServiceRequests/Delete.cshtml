@@ -1,0 +1,12 @@
+@model ServiceRequest
+@{
+    ViewData["Title"] = "Delete Request";
+}
+<h2 class="mb-3">Delete Service Request</h2>
+<div class="panel">
+    <p>Are you sure you want to delete request <strong>#@Model.Id - @Model.Issue</strong> for @Model.StudentName?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>

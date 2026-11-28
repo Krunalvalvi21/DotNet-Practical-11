@@ -1,0 +1,12 @@
+@model CampusEvent
+@{
+    ViewData["Title"] = "Delete Event";
+}
+<h2 class="mb-3">Delete Campus Event</h2>
+<div class="panel">
+    <p>Are you sure you want to delete <strong>@Model.Title</strong>?</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var recent = ViewBag.RecentRequests as List<ServiceRequest> ?? new();
+    var events = ViewBag.UpcomingEvents as List<CampusEvent> ?? new();
+}
+<section class="hero p-4 p-md-5 mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <p class="eyebrow">CAMPUS SERVICES · ONE PLACE</p>
+            <h1>Welcome to Smart Campus</h1>
+            <p class="mb-4">A simple portal to manage student service requests and campus events.</p>
+            <a class="btn btn-light me-2" asp-controller="ServiceRequests" asp-action="Create">+ Submit a Request</a>
+            <a class="btn btn-outline-light" asp-controller="CampusEvents" asp-action="Index">Explore Events</a>
+        </div>
+        <div class="col-md-4 text-center d-none d-md-block"><div class="hero-mark">SC</div></div>
+    </div>
+</section>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Total Requests</span><strong>@ViewBag.Total</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Pending</span><strong class="text-warning">@ViewBag.Pending</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>In Progress</span><strong class="text-primary">@ViewBag.InProgress</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Resolved</span><strong class="text-success">@ViewBag.Resolved</strong></div></div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="panel">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h5>Recent Service Requests</h5><a asp-controller="ServiceRequests" asp-action="Index">View all →</a></div>
+            @if (!recent.Any()) { <p class="text-muted">No requests submitted yet.</p> }
+            else {
+                <div class="table-responsive"><table class="table align-middle">
+                    <thead><tr><th>Student</th><th>Issue</th><th>Status</th></tr></thead>
+                    <tbody>
+                    @foreach (var item in recent) {
+                        <tr><td>@item.StudentName</td><td>@item.Issue</td><td><span class="status">@item.Status</span></td></tr>
+                    }
+                    </tbody>
+                </table></div>
+            }
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="panel">
+            <div class="d-flex justify-content-between align-items-center mb-3"><h5>Upcoming Events</h5><a asp-controller="CampusEvents" asp-action="Index">View all →</a></div>
+            @if (!events.Any()) { <p class="text-muted">No upcoming events.</p> }
+            @foreach (var item in events) {
+                <div class="event-row"><div class="date-box">@item.EventDate.ToString("dd")<small>@item.EventDate.ToString("MMM")</small></div><div><strong>@item.Title</strong><div class="text-muted small">@item.Location</div></div></div>
+            }
+        </div>
+    </div>
+</div>

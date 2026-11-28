@@ -1,0 +1,17 @@
+@model IEnumerable<CampusEvent>
+@{
+    ViewData["Title"] = "Campus Events";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div><p class="eyebrow text-primary">CAMPUS CALENDAR</p><h2>Campus Events</h2><p class="text-muted">Discover activities and upcoming campus events.</p></div>
+    <a class="btn btn-primary" asp-action="Create">+ Add Event</a>
+</div>
+<div class="row g-3">
+@foreach (var item in Model) {
+    <div class="col-md-6"><div class="panel event-card">
+        <div class="date-box">@item.EventDate.ToString("dd")<small>@item.EventDate.ToString("MMM yyyy")</small></div>
+        <div class="flex-grow-1"><p class="eyebrow">CAMPUS EVENT</p><h5>@item.Title</h5><p class="text-muted mb-1">📍 @item.Location</p><p>@item.Description</p><a class="text-danger" asp-action="Delete" asp-route-id="@item.Id">Delete event</a></div>
+    </div></div>
+}
+</div>
+@if (!Model.Any()) { <div class="panel">No campus events have been added.</div> }

@@ -1,0 +1,41 @@
+@model IEnumerable<ServiceRequest>
+@{
+    ViewData["Title"] = "Service Requests";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div><p class="eyebrow text-primary">CAMPUS SUPPORT</p><h2>Service Requests</h2><p class="text-muted">Track and manage issues reported by students.</p></div>
+    <a class="btn btn-primary" asp-action="Create">+ New Request</a>
+</div>
+<form method="get" class="panel mb-3">
+    <div class="row g-2">
+        <div class="col-md-7"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search student, issue or department" /></div>
+        <div class="col-md-3">
+            <select name="status" class="form-select">
+                <option value="">All statuses</option>
+                @foreach (var s in new[] { "Pending", "In Progress", "Resolved" }) {
+                    <option value="@s" selected="@(ViewBag.Status as string == s)">@s</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-grid"><button class="btn btn-dark">Filter</button></div>
+    </div>
+</form>
+<div class="panel table-responsive">
+<table class="table align-middle">
+    <thead><tr><th>#</th><th>Student</th><th>Department</th><th>Issue</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>@item.Id</td><td>@item.StudentName</td><td>@item.Department</td><td>@item.Issue</td>
+            <td><span class="status">@item.Status</span></td><td>@item.CreatedAt.ToString("dd MMM yyyy")</td>
+            <td class="text-nowrap">
+                <a asp-action="Details" asp-route-id="@item.Id">View</a> ·
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> ·
+                <a class="text-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="text-muted mb-0">No service requests found.</p> }
+</div>
